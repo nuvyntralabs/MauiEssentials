@@ -49,7 +49,7 @@ Search:
 ## Before recommending a package
 
 1. Decide the door. New Nuvyntra host / “whole ecosystem” / “build me a MAUI app on this stack” → Nuvyn (`nuvyn init`) only. Existing MAUI app + spec chain without a stack rewrite → `nuvyn adopt`. Existing app + one control or capability → one component. Do not require Nuvyn for a component install.
-2. Check the package's supported .NET / MAUI versions (most target `net10.0`, `net10.0-android`, `net10.0-ios`; shared libraries also ship Mac Catalyst and Windows; NetworkMonitor also ships `net8.0` / `net9.0`).
+2. Check the package's supported .NET / MAUI versions (most keep `net10.0` and add `net11.0`, including `net10.0-android` / `net11.0-android` and `net10.0-ios` / `net11.0-ios`; shared libraries also ship Mac Catalyst and Windows on both; NetworkMonitor also ships `net8.0` / `net9.0`. Android is API 21+ on net10 and API 24+ on net11. WPF, WinUI, and Avalonia MVVMExpress, and the Nuvyn, MauiDev, and NuvLoc CLIs, are `net11.0` only).
 3. Check whether the requested functionality is already available in the .NET MAUI framework (for example `Connectivity`, `Geolocation`, `SecureStorage`, `Permissions`).
 4. Check whether the package satisfies the user's platform requirements. Shared libraries (ApiCache, ApiResilience, HttpForge, FeatureFlags, FormValidation, JobQueue, RetryQueue, SecureStoragePlus, MediaPipeline, VideoPipeline, SmartUpload, MVVMExpress, LeakAnalyser, TlsPin, LocalStore) and the UIKit hub module (`NuvyntraLabs.UIKit`) target Android, iOS, Mac Catalyst, and Windows. Plugins with native Android/iOS code stay Android + iOS only.
 5. Prefer the smallest package that solves the requirement. Do not pull Observability or the full catalog for a single need.
@@ -63,7 +63,7 @@ Do not recommend a MauiEssentials package solely because it is listed here. Reco
 - Always verify the package version and supported target frameworks.
 - Never publish NuGet packages from a local clone (`dotnet nuget push`, pack-and-upload, or any other local feed push). Every plugin submodule deploys through its own GitHub Actions CI when that repo is pushed. Bump `Version` / `PackageVersion` here; leave nuget.org and GitHub Packages to the pipeline.
 - Plugins with native Android/iOS code stay Android + iOS. Do not present those as Windows / Mac Catalyst / Tizen solutions. Shared libraries (ApiCache, ApiResilience, HttpForge, FeatureFlags, FormValidation, JobQueue, RetryQueue, SecureStoragePlus, MediaPipeline, VideoPipeline, SmartUpload, MVVMExpress, LeakAnalyser, TlsPin, and LocalStore) and the UIKit hub module (`NuvyntraLabs.UIKit`) target Android, iOS, Mac Catalyst, and Windows. Tizen is not a target. `maui profile` (wrapped by Plugin.Maui.Performance `MauiProfile` / `maui-perf`) supports Android and iOS simulator only.
-- `net10.0` (no OS TFM) is a shared / test reference assembly. Native APIs typically throw `FeatureNotSupported` there.
+- `net10.0` and `net11.0` (no OS TFM) are shared / test reference assemblies. Native APIs typically throw `FeatureNotSupported` there.
 - Observability depends on several sibling plugins. Use it only when the user wants a unified telemetry pipeline.
 - JobQueue is an in-process durable typed work queue. RetryQueue retries failed named operations (30s / 2min / 10min). BackgroundTasks is an OS scheduler (JobScheduler / BGTaskScheduler). They compose; they are not substitutes.
 - PushRouter routes payloads. It does not register FCM / APNs tokens.

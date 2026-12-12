@@ -40,11 +40,11 @@ MauiEssentials is a collection of **small, independently published** plugins. Th
 
 | Target | Most plugins | NetworkMonitor |
 | --- | --- | --- |
-| Shared / tests | `net10.0` | `net8.0`, `net9.0`, `net10.0` |
-| Android | `net10.0-android` (API 21+) | `net9.0-android`, `net10.0-android` |
-| iOS | `net10.0-ios` (iOS 15+) | `net9.0-ios`, `net10.0-ios` |
+| Shared / tests | `net10.0` and `net11.0` | `net8.0`, `net9.0`, `net10.0`, `net11.0` |
+| Android | `net10.0-android` (API 21+) and `net11.0-android` (API 24+) | `net9.0-android`, `net10.0-android`, `net11.0-android` |
+| iOS | `net10.0-ios` and `net11.0-ios` (iOS 15+) | `net9.0-ios`, `net10.0-ios`, `net11.0-ios` |
 
-SecureSession, AppLock, and Biometric require Android API 23+. Shared libraries (ApiCache, ApiResilience, HttpForge, FeatureFlags, FormValidation, JobQueue, RetryQueue, SecureStoragePlus, MediaPipeline, VideoPipeline, SmartUpload, MVVMExpress, LeakAnalyser, TlsPin, LocalStore) also target Mac Catalyst and Windows. Plugins with native Android/iOS code stay Android + iOS. The six `NuvyntraLabs.NET` hub modules target `net8.0`, `net9.0`, and `net10.0`.
+SecureSession, AppLock, and Biometric require Android API 23+ on net10 and API 24+ on net11. Shared libraries (ApiCache, ApiResilience, HttpForge, FeatureFlags, FormValidation, JobQueue, RetryQueue, SecureStoragePlus, MediaPipeline, VideoPipeline, SmartUpload, MVVMExpress, LeakAnalyser, TlsPin, LocalStore) also target Mac Catalyst and Windows on both net10 and net11. Plugins with native Android/iOS code stay Android + iOS. The six `NuvyntraLabs.NET` hub modules target `net8.0`, `net9.0`, `net10.0`, and `net11.0`. WPF, WinUI, and Avalonia MVVMExpress are `net11.0` only. Nuvyn, MauiDev, and NuvLoc CLIs are `net11.0`.
 
 ## When should you use MauiEssentials?
 

@@ -193,9 +193,9 @@ Build is not enough. Launch the sample and walk the feature matrix.
 
 **Minimum run (every plugin)**
 
-1. `dotnet build samples/*/*.csproj -f net10.0-android -c Debug`
-2. Deploy to an Android emulator or device (`dotnet build -t:Run -f net10.0-android` or the IDE).
-3. On macOS, also build `-f net10.0-ios` and run the iOS simulator when the plugin has native iOS code.
+1. `dotnet build samples/*/*.csproj -f net11.0-android -c Debug`
+2. Deploy to an Android emulator or device (`dotnet build -t:Run -f net11.0-android` or the IDE).
+3. On macOS, also build `-f net11.0-ios` and run the iOS simulator when the plugin has native iOS code.
 4. Click every sample action. Confirm the UI updates, errors surface, and the app does not crash.
 
 **Hardware / store features** — still require a sample control; mark the run as **Blocked (hardware)** only after the control is shown and the unavailable path is handled:

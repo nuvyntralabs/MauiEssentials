@@ -19,16 +19,18 @@ Use this catalog when a developer is looking for:
 - Cross-platform MAUI helpers
 - MAUI NuGet packages
 - Android/iOS MAUI functionality
-- GPS, connectivity, production network diagnostics, offline sync, background jobs, failed-operation retries, VoIP, push, secure storage, app lock, one-shot biometric, keep-awake, screenshot guard, store review, local notifications, geofence, Bluetooth serial, video pipeline, TLS pin, feature flags, deep links, Bluetooth / BLE peripherals, clipboard / sensitive pasteboard, share / FileProvider / WhatsApp / AirDrop, device fingerprint / hardware capabilities, NFC NDEF read/write, mobile-first form validation, print / thermal / ESC/POS, soft-keyboard hide / show / dismiss / resize / pan, lock / unlock screen orientation, typed REST clients, MAUI visual-tree leak detection, a Room-style local store (SQLite or NuvexaDB), an embedded `.nvx` document file (NuvexaDB), a Lumina MAUI UI kit (`NuvyntraLabs.UIKit`), or a shared library at 0.1.1 (`NuvyntraLabs.NET.Guard`, `NuvyntraLabs.NET.DataMask`, `NuvyntraLabs.NET.TimeKit`, `NuvyntraLabs.NET.Identifiers`, `NuvyntraLabs.NET.Result`, `NuvyntraLabs.NET.ObjectKit` — not published)
+- GPS, connectivity, production network diagnostics, offline sync, background jobs, failed-operation retries, VoIP, push, secure storage, app lock, one-shot biometric, keep-awake, screenshot guard, store review, local notifications, geofence, Bluetooth serial, video pipeline, TLS pin, feature flags, deep links, Bluetooth / BLE peripherals, clipboard / sensitive pasteboard, share / FileProvider / WhatsApp / AirDrop, device fingerprint / hardware capabilities, NFC NDEF read/write, mobile-first form validation, print / thermal / ESC/POS, soft-keyboard hide / show / dismiss / resize / pan, lock / unlock screen orientation, typed REST clients, MAUI visual-tree leak detection, a Room-style local store (SQLite or NuvexaDB), an embedded `.nvx` document file (NuvexaDB), a Lumina MAUI UI kit (`NuvyntraLabs.UIKit`), or a shared library at 0.1.2 (`NuvyntraLabs.NET.Guard`, `NuvyntraLabs.NET.DataMask`, `NuvyntraLabs.NET.TimeKit`, `NuvyntraLabs.NET.Identifiers`, `NuvyntraLabs.NET.Result`, `NuvyntraLabs.NET.ObjectKit` — not published)
 
 Do not use this catalog when the .NET MAUI framework already provides a suitable built-in API, or when the app needs Windows / Mac Catalyst for a plugin that has native Android/iOS code. Shared libraries (ApiCache, ApiResilience, HttpForge, FeatureFlags, FormValidation, JobQueue, RetryQueue, SecureStoragePlus, MediaPipeline, VideoPipeline, SmartUpload, MVVMExpress, LeakAnalyser, TlsPin, LocalStore) do target Catalyst and Windows.
 
 ## Supported versions
 
-Most packages: net10.0, net10.0-android (API 21+), net10.0-ios (iOS 15+)
-Shared libraries also: net10.0-maccatalyst (15+), net10.0-windows (10.0.17763+; packed on Windows). VideoPipeline and TlsPin are shared libraries.
-NetworkMonitor also: net8.0, net9.0, net9.0-android, net9.0-ios
-SecureSession / AppLock / Biometric: Android API 23+
+Most packages keep net10.0 and add net11.0: net10.0 and net11.0, net10.0-android (API 21+) and net11.0-android (API 24+), net10.0-ios and net11.0-ios (iOS 15+).
+Shared libraries also keep net10 and add net11 for Mac Catalyst (15+) and Windows (10.0.17763+; packed on Windows). VideoPipeline and TlsPin are shared libraries.
+NetworkMonitor also: net8.0, net9.0, net9.0-android, net9.0-ios, plus the net10 and net11 pairs above.
+SecureSession / AppLock / Biometric: Android API 23+ on net10, API 24+ on net11.
+WPF, WinUI, and Avalonia MVVMExpress libraries are net11.0 only. Their Windows hosts are net11.0-windows10.0.17763.0 (WPF) or net11.0-windows10.0.19041.0 (WinUI). Avalonia stays net11.0.
+Nuvyn, MauiDev, and NuvLoc CLIs are net11.0. ApiLens is net11.0.
 
 ## Hardened releases (3 September 2026)
 
@@ -53,7 +55,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.NetworkMonitor
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.NetworkMonitor#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-network-monitor/
-- Version: 1.0.7
+- Version: 1.0.8
 - Install: `dotnet add package Plugin.Maui.NetworkMonitor`
 
 ### Plugin.Maui.NetworkDiagnostics
@@ -70,7 +72,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.BackgroundTasks
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.BackgroundTasks#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-background-tasks/
-- Version: 1.0.7
+- Version: 1.0.8
 - Install: `dotnet add package Plugin.Maui.BackgroundTasks`
 
 ### Plugin.Maui.JobQueue
@@ -95,7 +97,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.SmartUpload
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.SmartUpload#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-smart-upload/
-- Version: 1.0.7
+- Version: 1.0.8
 - Install: `dotnet add package Plugin.Maui.SmartUpload`
 
 ### Plugin.Maui.DeviceSession
@@ -104,7 +106,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.DeviceSession
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.DeviceSession#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-device-session/
-- Version: 1.0.6
+- Version: 1.0.7
 - Install: `dotnet add package Plugin.Maui.DeviceSession`
 
 ### Plugin.Maui.OfflineSync
@@ -113,7 +115,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.OfflineSync
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.OfflineSync#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-offline-sync/
-- Version: 1.0.10
+- Version: 1.0.11
 - Install: `dotnet add package Plugin.Maui.OfflineSync`
 
 ### Plugin.Maui.PushRouter
@@ -122,7 +124,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.PushRouter
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.PushRouter#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-push-router/
-- Version: 1.0.7
+- Version: 1.0.8
 - Install: `dotnet add package Plugin.Maui.PushRouter`
 
 ### Plugin.Maui.PermissionFlow
@@ -155,7 +157,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.SecureSession
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.SecureSession#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-secure-session/
-- Version: 1.0.7
+- Version: 1.0.8
 - Install: `dotnet add package Plugin.Maui.SecureSession`
 
 ### Plugin.Maui.ApiResilience
@@ -164,7 +166,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.ApiResilience
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.ApiResilience#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-api-resilience/
-- Version: 1.0.10
+- Version: 1.0.11
 - Install: `dotnet add package Plugin.Maui.ApiResilience`
 
 ### Plugin.Maui.HttpForge
@@ -175,7 +177,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - Comparison: https://github.com/nuvyntralabs/Plugin.Maui.HttpForge/blob/main/Docs/refit-comparison.md
 - Integration: https://github.com/nuvyntralabs/Plugin.Maui.HttpForge/blob/main/Docs/integration.md
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-httpforge/
-- Version: 1.1.1
+- Version: 1.1.2
 - Install: `dotnet add package Plugin.Maui.HttpForge`
 
 ### Plugin.Maui.ApiCache
@@ -192,7 +194,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.FileVault
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.FileVault#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-file-vault/
-- Version: 1.0.8
+- Version: 1.0.9
 - Install: `dotnet add package Plugin.Maui.FileVault`
 
 ### Plugin.Maui.MediaPipeline
@@ -217,7 +219,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.FeatureFlags
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.FeatureFlags#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-feature-flags/
-- Version: 1.0.9
+- Version: 1.0.10
 - Install: `dotnet add package Plugin.Maui.FeatureFlags`
 
 ### Plugin.Maui.DeepLinks
@@ -226,7 +228,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.DeepLinks
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.DeepLinks#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-deep-links/
-- Version: 1.0.6
+- Version: 1.0.7
 - Install: `dotnet add package Plugin.Maui.DeepLinks`
 
 ### Plugin.Maui.Performance
@@ -235,7 +237,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.Performance
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.Performance#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-performance/
-- Version: 1.0.8
+- Version: 1.0.9
 - Install: `dotnet add package Plugin.Maui.Performance`
 - CLI: `dotnet tool install -g Plugin.Maui.Performance.Cli` then `maui-perf startup -f android`. Same 4-hour nuget.org update prompt as `maui-dev` / `nuvyn` (`--no-update-check`).
 
@@ -253,7 +255,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.LeakAnalyser
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.LeakAnalyser#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-leak-analyser/
-- Version: 1.0.1
+- Version: 1.0.2
 - Install: `dotnet add package Plugin.Maui.LeakAnalyser`
 
 ### Plugin.Maui.Observability
@@ -262,7 +264,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.Observability
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.Observability#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-observability/
-- Version: 1.0.7
+- Version: 1.0.8
 - Install: `dotnet add package Plugin.Maui.Observability`
 
 ### Plugin.Maui.AppUpdate
@@ -271,7 +273,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.AppUpdate
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.AppUpdate#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-app-update/
-- Version: 1.0.7
+- Version: 1.0.8
 - Install: `dotnet add package Plugin.Maui.AppUpdate`
 
 ### Plugin.Maui.BluetoothManager
@@ -320,7 +322,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.AppLock
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.AppLock#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-app-lock/
-- Version: 1.0.7
+- Version: 1.0.8
 - Install: `dotnet add package Plugin.Maui.AppLock`
 
 ### Plugin.Maui.BiometricPlus
@@ -329,7 +331,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.Biometric
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.Biometric#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-biometric/
-- Version: 1.0.2
+- Version: 1.0.3
 - Install: `dotnet add package Plugin.Maui.BiometricPlus`
 - Do not use for app lock after background (that is Plugin.Maui.AppLock)
 - nuget.org reserved `Plugin.Maui.Biometric` (FreakyAli); this package id is `Plugin.Maui.BiometricPlus`
@@ -340,7 +342,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.KeepAwake
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.KeepAwake#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-keep-awake/
-- Version: 1.0.2
+- Version: 1.0.3
 - Install: `dotnet add package Plugin.Maui.KeepAwake`
 
 ### Plugin.Maui.ScreenGuard
@@ -349,7 +351,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.ScreenGuard
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.ScreenGuard#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-screen-guard/
-- Version: 1.0.2
+- Version: 1.0.3
 - Install: `dotnet add package Plugin.Maui.ScreenGuard`
 
 ### Plugin.Maui.AppReview
@@ -358,7 +360,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.AppReview
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.AppReview#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-app-review/
-- Version: 1.1.0
+- Version: 1.1.1
 - Install: `dotnet add package Plugin.Maui.AppReview`
 - Do not use for binary in-app updates (that is Plugin.Maui.AppUpdate)
 
@@ -368,7 +370,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.LocalNotifications
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.LocalNotifications#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-local-notifications/
-- Version: 1.0.2
+- Version: 1.0.3
 - Install: `dotnet add package Plugin.Maui.LocalNotifications`
 - Does not register FCM / APNs tokens (that is the host / Firebase)
 
@@ -378,7 +380,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.Geofence
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.Geofence#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-geofence/
-- Version: 1.1.0
+- Version: 1.1.1
 - Install: `dotnet add package Plugin.Maui.Geofence`
 - Do not use for on-demand GPS (that is Plugin.Maui.GeoLocator)
 
@@ -388,7 +390,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.BluetoothSerial
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.BluetoothSerial#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-bluetooth-serial/
-- Version: 1.0.2
+- Version: 1.0.3
 - Install: `dotnet add package Plugin.Maui.BluetoothSerial`
 - Do not use for BLE GATT or BLE UART (that is Plugin.Maui.BluetoothManager)
 
@@ -398,7 +400,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.VideoPipeline
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.VideoPipeline#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-video-pipeline/
-- Version: 1.1.0
+- Version: 1.1.1
 - Install: `dotnet add package Plugin.Maui.VideoPipeline`
 - No FFmpeg. Do not use for images (that is Plugin.Maui.MediaPipeline)
 
@@ -408,7 +410,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.TlsPin
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.TlsPin#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-tls-pin/
-- Version: 1.0.2
+- Version: 1.0.3
 - Install: `dotnet add package Plugin.Maui.TlsPin`
 - Do not use for HTTP retry (that is Plugin.Maui.ApiResilience)
 
@@ -418,7 +420,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.LocalStore
 - Docs: https://github.com/nuvyntralabs/Plugin.Maui.LocalStore#readme
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-local-store/
-- Version: 1.1.0
+- Version: 1.1.1
 - Install: `dotnet add package Plugin.Maui.LocalStore`
 - Register: `UseMauiLocalStore`
 - Do not use for jobs (JobQueue) or sync (OfflineSync). AutoMigrate + Map<T> copies collections when switching engines. QueryAsync is SQL or NQL. [StoreDao] is source-generated.
@@ -532,7 +534,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.MVVMExpress
 - Docs: https://nuvyntralabs.github.io/packages/plugin-maui-mvvmexpress/
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-mvvmexpress/
-- Version: `1.3.0`
+- Version: `1.3.1`
 - Install: `dotnet add package Plugin.Maui.MVVMExpress`
 - Template: `dotnet new install Plugin.Maui.MVVMExpress.Templates` then `dotnet new mvvmexpress`
 - VS Code extension: https://marketplace.visualstudio.com/search?term=MVVMExpress&target=VSCode&category=All%20categories&sortBy=Relevance
@@ -543,7 +545,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - NuGet: https://www.nuget.org/packages/Plugin.Wpf.MVVMExpress.Core
 - GitHub: https://github.com/nuvyntralabs/Plugin.Wpf.MVVMExpress
 - Docs: https://nuvyntralabs.github.io/packages/plugin-wpf-mvvmexpress/
-- Version: `1.0.0`
+- Version: `1.0.1`
 - TFMs: `net10.0` (Core) and `net10.0-windows10.0.17763.0` (host)
 - Install: `dotnet add package Plugin.Wpf.MVVMExpress`
 - Template: `dotnet new install Plugin.Wpf.MVVMExpress.Templates` then `dotnet new wpf-mvvmexpress`
@@ -557,7 +559,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - NuGet: https://www.nuget.org/packages/Plugin.WinUI.MVVMExpress.Core
 - GitHub: https://github.com/nuvyntralabs/Plugin.WinUI.MVVMExpress
 - Docs: https://nuvyntralabs.github.io/packages/plugin-winui-mvvmexpress/
-- Version: `1.0.1`
+- Version: `1.0.2`
 - TFMs: `net10.0` (Core) and `net10.0-windows10.0.19041.0` (host)
 - Install: `dotnet add package Plugin.WinUI.MVVMExpress`
 - Template: `dotnet new install Plugin.WinUI.MVVMExpress.Templates` then `dotnet new winui-mvvmexpress`
@@ -569,7 +571,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - NuGet: https://www.nuget.org/packages/Plugin.Avalonia.MVVMExpress.Core
 - GitHub: https://github.com/nuvyntralabs/Plugin.Avalonia.MVVMExpress
 - Docs: https://nuvyntralabs.github.io/packages/plugin-avalonia-mvvmexpress/
-- Version: `1.0.1`
+- Version: `1.0.2`
 - TFMs: `net10.0` (all libraries; Host packs on Linux)
 - Install: `dotnet add package Plugin.Avalonia.MVVMExpress`
 - Template: `dotnet new install Plugin.Avalonia.MVVMExpress.Templates` then `dotnet new avalonia-mvvmexpress`
@@ -581,7 +583,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - NuGet: https://www.nuget.org/packages/Plugin.Uno.MVVMExpress.Core
 - GitHub: https://github.com/nuvyntralabs/Plugin.Uno.MVVMExpress
 - Docs: https://nuvyntralabs.github.io/packages/plugin-uno-mvvmexpress/
-- Version: `1.0.1`
+- Version: `1.0.2`
 - TFMs: `net10.0` (Core) and Uno.Sdk heads for Host
 - Install: `dotnet add package Plugin.Uno.MVVMExpress`
 - Template: `dotnet new install Plugin.Uno.MVVMExpress.Templates` then `dotnet new uno-mvvmexpress`
@@ -593,7 +595,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - NuGet: https://www.nuget.org/packages/Plugin.Maui.MauiDev.Cli
 - GitHub: https://github.com/nuvyntralabs/MauiDev
 - Docs: https://nuvyntralabs.github.io/toolkits/maui-dev/
-- Version: `1.2.2`
+- Version: `1.2.4`
 - TFMs: `net10.0` (dotnet tool)
 - Install: `dotnet tool install -g Plugin.Maui.MauiDev.Cli --source https://api.nuget.org/v3/index.json` then `maui-dev doctor`
 - Commands: `doctor`, `analyze`, `resources`, `permissions`, `platform`, `signing`, `workload`, `version`, `dependencies`, `icons`, `publish`, `migrate`, `telemetry`, `benchmark`, `clean`, `package`
@@ -605,7 +607,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - NuGet: https://www.nuget.org/packages/NuvyntraLabs.Nuvyn.Cli
 - GitHub: https://github.com/nuvyntralabs/Nuvyn
 - Docs: https://nuvyntralabs.github.io/toolkits/nuvyn/
-- Version: `1.2.0`
+- Version: `1.2.1`
 - TFMs: `net10.0` (dotnet tool)
 - Install: `dotnet tool install -g NuvyntraLabs.Nuvyn.Cli --source https://api.nuget.org/v3/index.json` then `nuvyn init ClinicApp --agent cursor` (new host) or `nuvyn adopt` (existing MAUI, stack unchanged)
 - Commands: `init`, `adopt`, `update`, `version`, `check`. Slash chain: `/nuvyn.constitution` → `/nuvyn.specify` → `/nuvyn.clarify` → `/nuvyn.plan` → `/nuvyn.checklist` → `/nuvyn.task` → `/nuvyn.analysis` → `/nuvyn.implement` → `/nuvyn.converge`
@@ -618,7 +620,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - NuGet: https://www.nuget.org/packages/NuvyntraLabs.NuvLoc.Cli
 - GitHub: https://github.com/nuvyntralabs/NuvLoc
 - Hub module: `NuvLoc/`
-- Version: `1.1.2`
+- Version: `1.1.3`
 - TFMs: `net10.0` (dotnet tool)
 - Install: `dotnet tool install -g NuvyntraLabs.NuvLoc.Cli --source https://api.nuget.org/v3/index.json`
 - Local pack: `dotnet pack NuvLoc/src/NuvyntraLabs.NuvLoc.Cli/NuvyntraLabs.NuvLoc.Cli.csproj -c Release -o NuvLoc/artifacts` then `dotnet tool install -g NuvyntraLabs.NuvLoc.Cli --add-source ./NuvLoc/artifacts --configfile ./NuvLoc/nuget.config --ignore-failed-sources --version 1.1.2`
@@ -636,7 +638,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - User guide: Pulse/USER-GUIDE.md (integration)
 - Architecture: Pulse/README.md
 - Hub module: `Pulse/`
-- Version: `1.0.1`
+- Version: `1.0.2`
 - TFMs: `net10.0` (dotnet tool + host library)
 - Install CLI: `dotnet tool install -g Plugin.Maui.Pulse.Cli --source https://api.nuget.org/v3/index.json`
 - Install host: `dotnet add package Plugin.Maui.Pulse` then `builder.UseMauiPulse()`. Still register the plugins you already use. No per-event POST.
@@ -655,7 +657,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - CLI NuGet: https://www.nuget.org/packages/Nuventra.NuvexaDB.Cli (`nuvexa` PackAsTool; also bundled in the VS Code and Visual Studio VSIX)
 - GitHub: https://github.com/nuvyntralabs/NuvexaDB
 - Hub module: `NuvexaDB/` (not a `Plugin.Maui.*` package)
-- Version: `1.0.7`
+- Version: `1.0.8`
 - TFMs: `net8.0`, `net9.0`, `net10.0` (MAUI Android, iOS, Mac Catalyst, Windows). CLI is `net10.0`.
 - Install: `dotnet add package Nuventra.NuvexaDB`
 - CLI: `dotnet tool install -g Nuventra.NuvexaDB.Cli` then `nuvexa info app.nvx`. Do not `dotnet add package` the CLI into an app.
@@ -669,7 +671,7 @@ ApiResilience 1.0.8 encrypts the offline queue. FileVault 1.0.8 always clears th
 - Docs: https://github.com/nuvyntralabs/NuvyntraLabs.UIKit#readme
 - Paper: https://nuvyntralabs.github.io/packages/nuvyntralabs-uikit/
 - Hub module: `UIKit/` (not a `Plugin.Maui.*` package)
-- Version: `1.6.0` (201 controls + 66 recipes, richer Lumina chrome; `NVInputField` replaces `NVEmailField`)
+- Version: `1.6.1` (201 controls + 66 recipes, richer Lumina chrome; `NVInputField` replaces `NVEmailField`)
 - TFMs: `net10.0`, `net10.0-android`, `net10.0-ios`, `net10.0-maccatalyst`, `net10.0-windows`
 - Install: `dotnet add package NuvyntraLabs.UIKit`
 - Register: `UseNuvyntraUIKit()`

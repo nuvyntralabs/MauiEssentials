@@ -21,7 +21,7 @@ llms.txt / AGENTS.md
 ## Design rules
 
 1. **One problem per package.** Descriptions name the problem (captive portal, durable queue, resumable upload), not “part of MauiEssentials”.
-2. **Android and iOS first.** Shared `net10.0` exists so tests and class libraries can reference the API. Native calls typically throw `FeatureNotSupported` on that TFM.
+2. **Android and iOS first.** Shared `net10.0` and `net11.0` exist so tests and class libraries can reference the API. Native calls typically throw `FeatureNotSupported` on those TFMs. Android is API 21+ on net10 and API 24+ on net11.
 3. **MAUI builder registration.** Plugins expose `UseX(...)` and a `Current` / `Default` accessor.
 4. **Compose, do not replace the OS.** BackgroundTasks wraps JobScheduler / BGTaskScheduler. JobQueue is an in-process SQLite worker. RetryQueue retries failed named operations. PushRouter does not register FCM tokens. VoipCore does not ship PJSIP.
 5. **Prefer the framework when it is enough.** `Connectivity`, `Geolocation`, `SecureStorage`, and `Permissions` remain the default if they already solve the request.
