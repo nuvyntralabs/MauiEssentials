@@ -1,6 +1,6 @@
 # .NET 11 migration report
 
-Working tree only. No commits.
+The .NET 11 commits are on `main`. Later CI fixes and the docs-site follow-up are on `main` as well. See “After the first push” at the end of this file.
 
 Machine: .NET SDK 11.0.100, MAUI workload 11.0.0, Android device moto g32 (`ZD222DQMQ3`) for later sample smoke tests.
 
@@ -152,11 +152,11 @@ NuvexaDB keeps `net8.0;net9.0;net10.0;net11.0`. `Microsoft.Extensions.Dependency
 | MauiDev | 61 passed |
 | NuvLoc | 43 passed |
 
-The NuvLoc sample built for `net11.0-android`, launched on the phone, and was uninstalled. `prove-host.sh` tests the generated host on `net11.0` and builds both `net10.0-android` and `net11.0-android`. The Nuvyn payload host is a scaffold: `MauiProgram.cs` calls MVVMExpress, UIKit, HttpForge, FormValidation, and KeyboardManager, and the project file does not reference those packages. That was already true before this migration. The host’s Android floor is API 21 on `net10` and API 24 on `net11`, and `Microsoft.Maui.Controls` is 10.0.90 on `net10` and 11.0.0 on `net11`.
+The NuvLoc sample built for `net11.0-android`, launched on the phone, and was uninstalled. `prove-host.sh` tests the generated host on `net11.0` and builds both `net10.0-android` and `net11.0-android`. The Nuvyn payload host calls MVVMExpress, UIKit, HttpForge, FormValidation, and KeyboardManager. In-repo builds use `Exists()`-guarded `ProjectReference`s. `nuvyn init` still writes published NuGet `PackageReference`s, and `HostProof` still expects a copied template to warn that none are present. The host’s Android floor is API 21 on `net10` and API 24 on `net11`. `Microsoft.Maui.Controls` is `10.0.110` on `net10` (KeyboardManager requires at least that) and `11.0.0` on `net11`.
 
 ## Phase 7 — parent workflows
 
-`MauiEssentials/.github/workflows/plugin-ci.yml` and `plugin-repo-ci.yml` install SDK `10.0.x` and `11.0.x`. Unit tests use `net11.0`. Pack jobs list both `net10` and `net11`, including the Android, iOS, Mac Catalyst, and Windows pairs. `NuvexaDB/.github/workflows/ci.yml` installs `11.0.x` on the native, VS Code, Data Studio, and pack jobs. The pack job also installs `8.0.x` and `9.0.x` because the engine still targets those frameworks. The Visual Studio VSIX job stays on `8.0.x` and `10.0.x` because that project is `net8.0`. GitHub Actions was not run from this Mac.
+`MauiEssentials/.github/workflows/plugin-ci.yml` and `plugin-repo-ci.yml` install SDK `10.0.x` and `11.0.x`. Unit tests use `net11.0`. Pack jobs list both `net10` and `net11`, including the Android, iOS, Mac Catalyst, and Windows pairs. `NuvexaDB/.github/workflows/ci.yml` installs `11.0.x` on the native, VS Code, Data Studio, and pack jobs. The pack job also installs `8.0.x` and `9.0.x` because the engine still targets those frameworks. The Visual Studio project targets `net8.0;net11.0` (and `net8.0-windows` on Windows). Its job installs SDK 8, 9, 10, and 11. `pack-vsix.sh` still publishes `-f net8.0-windows`. GitHub Actions was run after the push. The failures and fixes are in the next section.
 
 ## Documentation
 
@@ -166,4 +166,16 @@ Repository READMEs, AGENTS, and `llms.txt` for the migrated products list the ne
 
 Every packable library moved one patch forward for the .NET 11 targets. Examples: shared libraries `0.1.2`, ApiLens `0.1.1`, MVVMExpress `1.3.1`, UIKit `1.6.1`, NuvexaDB `1.0.8` (engine, bindings, and IDE packages), Nuvyn `1.2.1`, NuvLoc `1.1.3`, MauiDev `1.2.4` (the CLI and `Directory.Build.props` now match). WPF, WinUI, and Avalonia docs now say `net11.0` only. Living pages on the documentation site use the same versions. Product `CHANGELOG.md` files gained a new section. Older changelog sections were left in place.
 
-Living pages on `nuvyntralabs.github.io` now describe the targets above: shared libraries `net8.0` through `net11.0`, ApiLens `net11.0`, MAUI plugins keeping `net10` and adding `net11` with Android API 24 on `net11`, MAUI MVVMExpress on both TFMs, Avalonia and WPF and WinUI on `net11.0`, Uno on `net10` and `net11` plus both desktop TFMs, and UIKit with the split Android floor. The docs site was not built in a browser; Node and npm are not on `PATH`.
+Living pages on `nuvyntralabs.github.io` now describe the targets above: shared libraries `net8.0` through `net11.0`, ApiLens `net11.0`, MAUI plugins keeping `net10` and adding `net11` with Android API 24 on `net11`, MAUI MVVMExpress on both TFMs, Avalonia and WPF and WinUI on `net11.0`, Uno on `net10` and `net11` plus both desktop TFMs, and UIKit with the split Android floor. A second site commit (`8ba4b21`) filled in current version sentences and a getting-started .NET 11 callout. The docs site was not built in a browser; Node and npm are not on `PATH`.
+
+## After the first push
+
+These are the steps that only showed up once GitHub Actions ran. Do them on the next TFM move before calling the migration done. The checklist in `TFM-MIGRATION-CHECKLIST.md` is the ordered list.
+
+1. Push each product repo, then update the `MauiEssentials` submodule pointer and push the parent. Children go first.
+2. Reproduce each unit-test job with `run-plugin-ci.py --frameworks net11.0 --test --no-pack` on a clean copy. That script pins the library to `net11.0` only. Inbox packages then fail restore as `NU1510` even when `dotnet test -f net11.0` on the multi-target project succeeded. NetworkMonitor needed `Microsoft.Extensions.DependencyInjection.Abstractions` conditioned off `net11`. 28 tests passed after that.
+3. CommunityToolkitPlus tests call `MauiApp.CreateBuilder()`. The Ubuntu runner cannot host that. The job runs on `macos-latest`. The same script passed 109 tests on this Mac.
+4. AppReview: Play Review `2.0.1.x` targets Android 34 and the Android 36 compiler drops it (`CS0234`). `2.0.2.8` matches `net10.0-android` and has no `net11` asset. `AssetTargetFallback` passed locally and failed on the GitHub macOS pack. `net10` references `2.0.2.8` and calls `ReviewManager`. `net11` does not reference the package and `RequestAsync` opens the store listing. Both Android TFMs were rebuilt with `-warnaserror`.
+5. Pulse’s CLI test expected the old assembly version (`maui-pulse 1.0.1`). MauiDev’s extension `package.json` was one patch behind `Directory.Build.props`. Both failed CI and were aligned.
+6. NuvexaDB’s GitHub Release job is skipped on `main`. Tag `v1.0.8` on the release commit. The first tag run failed a flaky Windows SLO gate. The failed jobs were re-run. The Releases page stays on 1.0.7 until that run is green.
+7. Search living docs for the old TFM used as the only current target. The desktop MVVMExpress guide, the MVVMExpress testing summary, and `maui-dev migrate` still say `net10.0` after the rest of the site was updated. Leave historical blogs and old changelog sections unchanged.

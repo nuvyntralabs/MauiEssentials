@@ -83,7 +83,12 @@ Do these when the new TFM fails restore or compile. The old TFM must keep the pa
 - [ ] ApiLens: removed `Hosting.Abstractions` from Http and EntityFrameworkCore. `Microsoft.Extensions.Http` 10.0.1 → 11.0.0. EF Relational and Sqlite 10.0.1 → 11.0.0. Removed the `SQLitePCLRaw.lib.e_sqlite3` 2.1.13 pin. EF 11 uses `SQLitePCLRaw.bundle_e_sqlite3` 3.0.5 and `SQLite` 3.53.4.
 - [ ] ApiCache, ApiResilience, HttpForge: removed the inbox references listed above. Kept `Microsoft.Extensions.Http` 11.0.0 where the project calls `IHttpClientFactory`.
 - [ ] `NU1903` / GHSA on `System.Text.Json`: patched versions on this pass were 10.0.16 and 11.0.1. A direct reference on the new TFM is `NU1510`. Use `ManagePackageVersionsCentrally` plus `CentralPackageTransitivePinningEnabled` and a `PackageVersion` of `System.Text.Json` 11.0.1 with no direct `PackageReference`. Uno is the project that needed this.
-- [ ] `NU1107` AppReview — Play Review 2.0.2.8 pulls `Xamarin.AndroidX.Lifecycle.LiveData.Core` >= 2.10.0.2. .NET 10 MAUI (`Microsoft.Maui.Controls` 10.0.110) allows only `>= 2.9.2.1 && < 2.9.3`. Split the reference: `2.0.1.11` when the TFM does not start with `net11`, `2.0.2.8` when it does. Both lines stay inside the Android `ItemGroup`. Set `MauiVersion` in that project: `10.0.90` for `net10`, `11.0.0` for `net11`. An empty `$(MauiVersion)` floats to the workload and hides the split.
+- [ ] AppReview Play Review. Do not copy the first split. `2.0.1.11` is only `net8.0-android34.0`. The Android 36 compiler still `/reference`s that DLL and then drops it (`nowarn` 1701, 1702), so the error is `CS0234` (`Google.Android.Play` does not exist), not a missing package. `2.0.2.8` has `net10.0-android36.0` and `net9.0-android35.0` and **no** `net11` asset. `AssetTargetFallback` to `net10.0-android36.0` made a local `net11.0-android` build succeed and the GitHub macOS pack still failed with `CS0234`. Final shape:
+  - Package: `Xamarin.Google.Android.Play.Review` `2.0.2.8` only when `!$(TargetFramework.StartsWith('net11'))`, inside the Android `ItemGroup`.
+  - `NoWarn` includes `NU1608`. Basement 118.10.0.1 pulls LiveData.Core 2.10.0.2 outside MAUI 10’s `>= 2.9.2.1 && < 2.9.3` range. The library does not set `TreatWarningsAsErrors`, so the warning does not fail a normal pack. `NU1608` in `NoWarn` keeps a `-warnaserror` build green. This is a warning, not the earlier `NU1107` hard failure.
+  - Code: `#if !NET11_0` around `using Google.Android.Play.Core.Review`, `AwaitPlayTask`, and the listeners. `NET11_0` is defined for `net11.0` and `net11.0-android`. On `NET11_0`, `RequestAsync` calls `OpenStoreListingAsync`. `net10` still uses `ReviewManager`.
+  - `MauiVersion`: `10.0.90` for `net10`, `11.0.0` for `net11`. An empty `$(MauiVersion)` floats to the workload.
+  - Verify both `dotnet build -c Release -f net10.0-android -warnaserror` and `-f net11.0-android -warnaserror` with `/usr/local/share/dotnet/dotnet`.
 - [ ] `NU1605` Nuvyn host — plugins resolve `Microsoft.Maui.Controls` >= 10.0.110. A host pin of 10.0.90 is a downgrade. The payload host uses `10.0.110` on the old TFM and `11.0.0` on the new TFM, each with a `Condition` on `StartsWith('net11')`.
 - [ ] `MauiVersion` must be conditional wherever one property feeds both TFMs. A single `<MauiVersion>10.0.90</MauiVersion>` makes the new TFM compile against MAUI 10. Pattern in `Directory.Build.props` for MVVMExpress, CommunityToolkitPlus, LuminaPlayground, and the AppReview projects:
 
@@ -138,6 +143,7 @@ Adding a TFM is non-breaking. This pass bumped every packable library one patch.
 - [ ] NuvexaDB: bump `Directory.Build.props`, then run `NuvexaDB/.github/scripts/check-versions.py --write`. That copies the version into VS Code `package.json`, `extension.ts` About text, Data Studio `app.manifest` (`version` plus `.0`), README `**Version:**` and `vX.Y.Z` tags, VSIX identity, Java, Android `versionName`, Python, Node, React Native, Flutter, CMake, Go, Swift, and Android `versionCode` (`major * 10000 + minor * 100 + patch`).
 - [ ] Plugin `check-versions.py` scripts compare packable projects with `Directory.Build.props`. Run them after the bump. They do not update README text.
 - [ ] Do not change test fixtures that use a version as sample data (`ToolUpdateCheck` JSON, AppUpdate “store has 1.2.0”, “maui-dev 1.2.0+” as a compatibility floor).
+- [ ] Do update a test that asserts the version the CLI prints from its own assembly. Pulse `CliHostTests.VersionPrintsSemVer` expected `maui-pulse 1.0.1` because `ToolUpdateCheck.ReadAssemblyVersion` prints `<Version>`. After the patch it must expect `maui-pulse 1.0.2`. A local `dotnet test` of other projects will not catch this. The GitHub unit-test job will.
 - [ ] Current versions after this pass are in each project’s `<Version>`. Shared libraries and NuvexaMQ are `0.1.2`. ApiLens is `0.1.1`. MVVMExpress is `1.3.1`. WPF is `1.0.1`. Avalonia, Uno, WinUI, and Pulse are `1.0.2`. UIKit is `1.6.1`. NuvexaDB is `1.0.8`. Nuvyn is `1.2.1`. NuvLoc is `1.1.3`. MauiDev is `1.2.4`. Every plugin is its previous patch plus one.
 
 ## 8. CI and scripts
@@ -160,7 +166,14 @@ dotnet-version: |
 - [ ] NuvexaDB `ci.yml` jobs that build Native, VS Code, Data Studio, or the engine install `10.0.x` and `11.0.x`. Pack also installs `8.0.x` and `9.0.x`. The Visual Studio job installs 8, 9, 10, and 11. `pack-vsix.sh` still publishes `-f net8.0-windows`.
 - [ ] ApiLens `plugin-ci` default is the new TFM only (`net11.0`), because that product is single-target.
 - [ ] `prove-host.sh` builds tests `-f net11.0`, Core `-f net10.0` and the new TFM, then both Android TFMs with `--no-restore --no-dependencies`.
-- [ ] Search after the edit: no `default: net10.0` with nothing after it, and no `setup-dotnet` block that installs `10.0.x` and omits `11.0.x` except a job whose projects truly cannot use the new SDK. After the Visual Studio TFM edit, that exception is gone.
+- [ ] Search after the edit: no `default: net10.0` with nothing after it, and no `setup-dotnet` block that installs `10.0.x` and omits `11.0.x` except a job whose projects truly cannot use the new SDK. After the Visual Studio TFM edit, that exception is gone. NuvexaDB’s Visual Studio job installs `8.0.x`, `9.0.x`, `10.0.x`, and `11.0.x`. `pack-vsix.sh` still publishes `-f net8.0-windows`.
+- [ ] `plugin-ci.yml` installs MAUI workloads on every job, including unit tests. The `install_workloads` input does not gate that step. Linux installs `maui-android` only (`maui` is not a Linux workload; `NETSDK1147` “maui-tizen” means any MAUI workload is missing). macOS installs android, ios, and maccatalyst. Windows installs android and windows.
+- [ ] Reproduce the unit-test job before pushing. Copy the repo to `/tmp` without `bin`, `obj`, and `.git`, then run `CI=true python3 .github/scripts/run-plugin-ci.py --plugin-root <copy> --frameworks net11.0 --configuration Release --test --no-pack` with `/usr/local/share/dotnet` on `PATH`. A plain `dotnet test -f net11.0` is not the same command.
+- [ ] `run-plugin-ci.py` rewrites every `<TargetFrameworks>` to **only** the TFMs the job requested (`rewrite_target_frameworks`). Requesting `net11.0` does not also select `net11.0-android`. A package that the old TFMs still need becomes `NU1510` once the library is pinned to the new TFM, and `TreatWarningsAsErrors` turns that into a failed restore. `WarningsNotAsErrors` for `NU1900`–`NU1904` does not cover `NU1510`. Condition the package with `!$(TargetFramework.StartsWith('net11'))` even when the unpinned multi-target test already passes. NetworkMonitor’s `Microsoft.Extensions.DependencyInjection.Abstractions` 8.0.2 was this case. After the condition, the pinned script passed 28 tests.
+- [ ] A test that boots `MauiApp.CreateBuilder()` needs a MAUI platform host. CommunityToolkitPlus unit tests do this. The Ubuntu job failed in about 40 seconds with no useful public annotation. The same script passed 109 tests on this Mac. The unit-test job `runner` is `macos-latest`.
+- [ ] MauiDev `check-extension-version.py` compares `extension/vscode/package.json` `"version"` to `Directory.Build.props` `<Version>`. It does not read `package-lock.json`. This pass the extension file was still `1.2.3` after props moved to `1.2.4`, and CI failed. Set `package.json` in the same edit as props.
+- [ ] After each child repo is pushed, update the gitlink in `MauiEssentials` and push the parent. Push children first. A rebase of a child after the parent commit leaves the parent pointing at a SHA that is not on the remote. Do not force-push. Parent message used here: “Point NetworkMonitor, AppReview, and CommunityToolkitPlus at the CI fixes.”
+- [ ] NuvexaDB does not create a GitHub Release on a push to `main`. `publish-release` runs only when `github.ref_type == 'tag'` and every needed job succeeded. After the version bump, tag that same commit (`git tag v1.0.8 <sha>` and `git push origin v1.0.8`). Previous tags on this repo are lightweight. If a **published** release `v<Version>` already exists, CI stops after version alignment. A tag with no release yet still builds. Tagging the SHA while the `main` run is still going cancels that run (concurrency group is the commit). Tagging after `main` is green starts a second full run. The Windows `--gate` step can flake: the 10k-insert check is `1.5×` LiteDB with no absolute floor, unlike the point-get checks which allow `+50ms`. The same `73a5e88` passed on `main` and failed the tag’s Windows SLO. Re-run failed jobs (`gh run rerun <run> --failed`) rather than moving the tag. The public Releases page stays on the previous version until that tag run is green.
 
 ## 9. Documentation in each repository
 
@@ -206,8 +219,18 @@ Living pages, not the blog:
 - [ ] Do not retarget `content/blogs/**` or `content/hardened-releases.ts`.
 - [ ] Do not globally replace `1.0.1` or `1.0.7`. Several packages share an old number and the new numbers differ. Update one package object at a time from its `PackageId`.
 - [ ] A chained replace of “Current NuGet is 1.0.0” → 1.0.1 and then “Current NuGet is 1.0.1” → 1.0.2 bumps WPF twice. Set WPF to its own new version in a separate edit.
-- [ ] Compare `"version"` in `packages.ts` to every packable `PackageId` before finishing. This pass ended with zero mismatches.
-- [ ] The site was not built. `npm` is not installed. After Node is available, build and open the package page, UIKit page, Nuvyn page, NuvexaDB page, and one desktop MVVMExpress page.
+- [ ] Compare `"version"` in `packages.ts` to every packable `PackageId` before finishing. This pass ended with zero mismatches on the version **fields**. Prose and tables still lagged. Search the site again for the old version standing alone (`Current packages are 1.3.0`, `Install 1.1.0`, `HttpForge 1.1.1`, `Pulse 1.0.1`, `Nuvyn CLI 1.2.0`, `0.1.1 is in source`, `ApiLens` `0.1.0`, `NuvexaMQ 0.1.1`).
+- [ ] Prepend a release-note string on each package whose first note is not the new version. Wording used: “Adds .NET 11 targets alongside .NET 10. .NET 11 Android requires API 24. No API change.” Exceptions: WPF, Avalonia, and WinUI moved to `net11.0` only. AppReview’s note must say `net10` still uses Play `ReviewManager` and `net11` opens the store listing. Do not mark an older note “Current pack” after the new note is prepended.
+- [ ] Getting started gained a “.NET 11” callout: keep the old TFM, add the new one, Android API 24 on the new TFM, WPF / Avalonia / WinUI are the new TFM only, Uno keeps both, shared libraries stay on `net8` and `net9`, CLI tools are the new TFM only.
+- [ ] `nuvyntralabs.github.io` is its own git repo. Commit and push it separately from `MauiEssentials`. The site commit for the second docs pass is `8ba4b21`.
+- [ ] After that pass these lines still say only the old TFM. Fix them before treating the site as the support statement, and do not copy them into the next move:
+  - `content/desktop-mvvmexpress.ts` diagram “Testing … net10.0 fakes”, template row “net10.0 ViewModels and tests”, and the TFM table “Core, Validation, Pagination, Testing / net10.0”. Avalonia and WinUI Core are `net11.0`. Uno Core is `net10.0;net11.0`. Validation, Pagination, and Testing are `net11.0` on all three.
+  - MVVMExpress testing page summary still says “net10.0 ViewModels”. The testing project is `net11.0`. The paragraph under it already says that.
+  - WPF guide “shared net10.0 library”. WPF Core is `net11.0`. HttpForge Core is both TFMs.
+  - `maui-dev migrate` sample and `MauiDev.Core` `MigrateEngine` still say packages target `net10.0` and the next step is `net10.0-android` / `net10.0-ios`. The site sample matches the tool. Update the tool and the sample together.
+  - MVVMExpress `templates/maui-app` `PackageReference` versions are still `1.3.0`. The library and the IDE extension are `1.3.1`. The site says the scaffold still references `1.3.0`. Bump those references on the next move, or in a follow-up, and then delete that sentence.
+- [ ] One website commit changed historical `content/blogs/` posts from Android API 21 to API 24 while the posts still say they target `net10.0`. That is wrong for `net10`. Do not edit those posts on the next move. A checkout to restore them was blocked after they had already been pushed.
+- [ ] The site was not built. `npm` is not installed. After Node is available, build and open the package page, UIKit page, Nuvyn page, NuvexaDB page, getting started, and one desktop MVVMExpress page.
 
 ## 11. Build matrix
 
@@ -242,24 +265,31 @@ Run these. Record the command and the result in `REPORT.md`.
 
 ## 14. Order of work for the next TFM
 
-1. [ ] Read this file, `STATUS.md`, and `REPORT.md`. Update `STATUS.md` when it disagrees with the tree. It still says the Nuvyn host has no plugin references and that AppReview only restores when limited to the new Android TFM. Both were fixed after that file was written.
-2. [ ] Install the new SDK and the MAUI workload. Confirm Android minimum API.
-3. [ ] Retarget one product at a time. Multi-target keeps the previous TFM. Single-target moves.
-4. [ ] Fix `NU1510`, `NU1605`, `NU1107`, `NU1201`, `NU1903`, `XA4216`, and resizetizer failures before calling the product done.
-5. [ ] Bump the patch version and run that repo’s `check-versions.py`.
-6. [ ] Update that product’s living docs and the matching website pages in the same change.
-7. [ ] Build, test, and smoke the samples for that product.
-8. [ ] Update parent workflows last, after every product’s TFMs are known.
-9. [ ] Diff `packages.ts` versions against `PackageId` versions.
-10. [ ] Write the results into `REPORT.md`. Prepend changelogs. Leave blogs and old changelog sections as history.
+1. [ ] Read this file, `STATUS.md`, and `REPORT.md`. If `STATUS.md` disagrees with the tree, fix the status file before editing products.
+2. [ ] Install the new SDK and the MAUI workload. Read the workload’s Android minimum (`XA4216` was API 24 on .NET 11). Do not copy 24 forward without that check.
+3. [ ] Retarget one product at a time. Multi-target keeps the previous TFM, including every platform twin. Single-target moves. A `TargetFrameworks` value with no semicolon is single-target.
+4. [ ] Fix `NU1510` (including after the CI pin in section 8), `NU1605`, `NU1201`, `NU1903`, `XA4216`, Play binding `CS0234`, and resizetizer failures before calling the product done.
+5. [ ] Bump one patch on every packable library. Run `check-versions.py` and MauiDev `check-extension-version.py`. Update any test that prints `ReadAssemblyVersion`.
+6. [ ] Update that product’s living docs and the matching website pages in the same change. Prepend changelog and release notes. Leave old changelog sections and `content/blogs/` alone.
+7. [ ] Build with the same command CI will use: the pinned `run-plugin-ci.py` for unit tests, both Android TFMs for MAUI libraries, and `-warnaserror` where the project treats warnings as errors.
+8. [ ] Device-smoke MAUI samples on the new Android TFM, then uninstall.
+9. [ ] Update parent workflows last. Push each child repo, then move the `MauiEssentials` gitlink and push the parent.
+10. [ ] Diff `packages.ts` `"version"` fields and the surrounding sentences against `PackageId` versions. Search for the old TFM used as the only target.
+11. [ ] For NuvexaDB, tag `v<Version>` on the release commit and wait until `publish-release` is green. A green `main` run does not publish the release.
+12. [ ] Write the results into `REPORT.md` and replace the Pending list in `STATUS.md`.
 
 ## 15. Still open after the .NET 11 pass
 
-- [ ] Nothing is committed. GitHub and the live site do not have this tree.
-- [ ] GitHub Actions was not run.
-- [ ] WinUI and WPF Windows TFMs were not built or tested on this Mac.
-- [ ] The docs site was not built or opened in a browser.
+These are not reasons to redo the retarget. They are the gaps a .NET 12 pass must not copy forward as if they were finished.
+
+- [ ] WinUI and WPF Windows TFMs were not built or tested on this Mac (`NETSDK1100`).
+- [ ] The docs site was not built or opened in a browser. Node and npm are not on `PATH`. The source is on `main` at `8ba4b21`.
 - [ ] LocalStore Firebird tests need Firebird 5 `isql`.
-- [ ] MVVMExpress sample Android build still asks for `Microsoft.NETCore.App.Runtime.Mono.osx-arm64` 10.0.15, which this SDK layout does not contain.
-- [ ] `STATUS.md` is behind the tree on the Nuvyn host references and the AppReview restore.
-- [ ] Historical plans under `docs/plans/` and `docs/tool-ideas/` still mention only `net10.0`. They were left on purpose. Read them before treating them as the current support statement.
+- [ ] MVVMExpress sample Android restore still asks for `Microsoft.NETCore.App.Runtime.Mono.osx-arm64` 10.0.15. Do not drop Mac Catalyst.
+- [ ] `nuvyn init` still writes published NuGet versions. Those feeds do not include the new TFM until the packages are published.
+- [ ] Desktop guide TFM table, MVVMExpress testing summary, and `maui-dev migrate` still describe `net10.0` as the current target. See section 10.
+- [ ] MVVMExpress scaffold `PackageReference` versions are still `1.3.0`.
+- [ ] Some historical blog posts say Android API 24 while they still claim `net10.0`. Leave them. Do not “fix” them by editing the old post body.
+- [ ] `docs/plans/` and `docs/tool-ideas/` still mention only `net10.0`. They were left on purpose.
+- [ ] NuvexaDB `v1.0.8` was tagged on `73a5e88`. The first tag run failed the Windows SLO gate. Failed jobs were re-run. Confirm https://github.com/nuvyntralabs/NuvexaDB/releases/tag/v1.0.8 exists before calling that release done.
+- [ ] GitHub Actions for the three plugin fixes is on `main` (`NetworkMonitor` `2d9f184`, `AppReview` `4e5ad48`, `CommunityToolkitPlus` `92d3d39`, catalog `6a63ff6`). Re-check those three workflows if a later commit moved the same files.
